@@ -47,7 +47,7 @@
 
 Sebelum memulai, pastikan perangkat sudah memiliki:
 
-- **PHP** >= 8.3 (ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`, dan `pdo_sqlite` untuk menjalankan test)
+- **PHP** >= 8.4 (ekstensi `pdo_mysql`, `mbstring`, `openssl`, `fileinfo`, `curl`, dan `pdo_sqlite` untuk menjalankan test)
 - **Composer**
 - **MySQL** (melalui Laragon atau XAMPP, nyalakan dulu MySQL-nya)
 - **Git**
@@ -56,8 +56,8 @@ Sebelum memulai, pastikan perangkat sudah memiliki:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/[username]/[nama-repository].git
-cd [nama-repository]
+git clone https://github.com/SakaLH/TUBES_Prak-PBO-A_Kelompok-66-67.git
+cd TUBES_Prak-PBO-A_Kelompok-66-67
 ```
 
 ### 2. Install Dependensi
@@ -174,13 +174,13 @@ Semua request memakai header `Accept: application/json`.
 
 ## ERD
 
-![ERD](docs/diagram/ERD.png)
+![ERD](/docs/diagram/ERD.png)
 
 ---
 
 ## Class Diagram
 
-![Class Diagram](docs/diagram/Class_Diagram.png)
+![Class Diagram](/docs/diagram/Class_Diagram.png)
 
 ---
 
@@ -188,5 +188,5 @@ Semua request memakai header `Accept: application/json`.
 
 | Nama             | NPM   | Kontribusi               |
 | ---------------- | ----- | ------------------------ |
-| [Nama Anggota 1] | [NPM] | [Bagian yang dikerjakan] |
-| [Nama Anggota 2] | [NPM] | [Bagian yang dikerjakan] |
+| [Saka Laksmana Harimurti] | [4525210067] | [Pengembangan seluruh fitur API secara berpasangan (pair programming), dengan fokus utama pada lapisan controller dan database] |
+| [Ridho Sachlan] | [4525210066] | [Pengembangan seluruh fitur API secara berpasangan (pair programming), dengan fokus utama pada lapisan domain dan service] |
