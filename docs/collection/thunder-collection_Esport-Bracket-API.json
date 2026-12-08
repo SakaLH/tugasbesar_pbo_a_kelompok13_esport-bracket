@@ -1,0 +1,291 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "Esport Bracket API (Laravel)",
+  "dateExported": "2026-12-03T12:16:53.000Z",
+  "version": "1.2",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "11a180f2-0372-40f3-9657-00954bd48027",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "GET - Semua peserta",
+      "url": "http://127.0.0.1:8000/api/tournament/participants",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "0a6cc9ad-ac2e-48e8-9e1e-7bd00117a77f",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "POST - Daftar solo player",
+      "url": "http://127.0.0.1:8000/api/tournament/participants/solo",
+      "method": "POST",
+      "sortNum": 20000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"displayName\": \"Fajar Ramadhan\",\n  \"region\": \"SEA\",\n  \"inGameId\": \"Fajar#99\",\n  \"rankTier\": \"Radiant\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "b1bb38cf-3e00-450b-8362-f5a7163d97b3",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "POST - Daftar tim",
+      "url": "http://127.0.0.1:8000/api/tournament/participants/team",
+      "method": "POST",
+      "sortNum": 30000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"displayName\": \"Elang Esport\",\n  \"region\": \"SEA\",\n  \"rosterSize\": 5,\n  \"captainName\": \"Rizky Aditya\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "c6ebdb68-ca01-471c-87b9-4a7b668b564a",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "POST - Daftar tim (roster kurang, 422)",
+      "url": "http://127.0.0.1:8000/api/tournament/participants/team",
+      "method": "POST",
+      "sortNum": 40000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"displayName\": \"Understaffed Squad\",\n  \"region\": \"SEA\",\n  \"rosterSize\": 3,\n  \"captainName\": \"Rizky\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "5a846d07-0020-4b2b-8b34-7f36562bdbb2",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "GET - Semua match",
+      "url": "http://127.0.0.1:8000/api/tournament/matches",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "ec19cb82-6698-4ff0-86ec-b1847901dfcb",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "GET - Detail match MCH-001",
+      "url": "http://127.0.0.1:8000/api/tournament/matches/MCH-001",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "8fe90a43-9de8-4835-b211-88024884407c",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "GET - Match tidak ada (404)",
+      "url": "http://127.0.0.1:8000/api/tournament/matches/MCH-999",
+      "method": "GET",
+      "sortNum": 70000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "ec14033b-76ad-4292-a476-5f46cbc9f2ee",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "POST - Jadwalkan match baru",
+      "url": "http://127.0.0.1:8000/api/tournament/matches",
+      "method": "POST",
+      "sortNum": 80000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"tournamentStage\": \"QUARTER_FINAL\",\n  \"bestOf\": 3,\n  \"participantAId\": \"TM-01\",\n  \"participantBId\": \"TM-02\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "79974db3-bedf-431a-a12e-a117b269039e",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "PATCH - Ubah fase MCH-002 ke LIVE",
+      "url": "http://127.0.0.1:8000/api/tournament/matches/MCH-002/phase",
+      "method": "PATCH",
+      "sortNum": 90000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"phase\": \"LIVE\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "9ad3b973-7eb6-4dae-8ab8-da3fa83daedb",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "POST - Catat ronde MCH-002",
+      "url": "http://127.0.0.1:8000/api/tournament/matches/MCH-002/rounds",
+      "method": "POST",
+      "sortNum": 100000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"participantAScore\": 13,\n  \"participantBScore\": 5,\n  \"durationMinutes\": 35\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "ca3934d7-88ca-40e9-8ad7-b9f4fa829070",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "PATCH - Fase MCH-001 ke LIVE (409)",
+      "url": "http://127.0.0.1:8000/api/tournament/matches/MCH-001/phase",
+      "method": "PATCH",
+      "sortNum": 110000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": [],
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"phase\": \"LIVE\"\n}",
+        "form": []
+      }
+    },
+    {
+      "_id": "89bb2d99-337f-4ed7-8b8e-1ed13ace1932",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "GET - Klasemen GROUP_STAGE",
+      "url": "http://127.0.0.1:8000/api/tournament/standings?rule=GROUP_STAGE",
+      "method": "GET",
+      "sortNum": 120000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    },
+    {
+      "_id": "cfb14ae8-ba2d-44b8-b58f-993a673fc3f0",
+      "colId": "4b82fa12-c20f-408a-9a06-8cef82538bdf",
+      "containerId": "",
+      "name": "GET - Klasemen PLAYOFF_BONUS",
+      "url": "http://127.0.0.1:8000/api/tournament/standings?rule=PLAYOFF_BONUS",
+      "method": "GET",
+      "sortNum": 130000,
+      "created": "2026-12-03T12:16:53.000Z",
+      "modified": "2026-12-03T12:16:53.000Z",
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "params": [],
+      "tests": []
+    }
+  ]
+}

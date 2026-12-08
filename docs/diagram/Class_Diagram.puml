@@ -1,0 +1,153 @@
+@startuml Class_Diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 35
+
+title Class Diagram - Esport Bracket API (Laravel)
+
+package "Http" {
+  class TournamentController {
+    - matchService : MatchService
+    + participants() : JsonResponse
+    + registerSolo(request) : JsonResponse
+    + registerTeam(request) : JsonResponse
+    + matches() : JsonResponse
+    + showMatch(matchId) : JsonResponse
+    + scheduleMatch(request) : JsonResponse
+    + updatePhase(request, matchId) : JsonResponse
+    + recordRound(request, matchId) : JsonResponse
+    + standings(request) : JsonResponse
+  }
+}
+
+package "Services" {
+  class MatchService {
+    - matchRepository : MatchRepository
+    - pointRules : StandingsPointRule[]
+    + getAllParticipants() : Participant[]
+    + registerSoloPlayer(...) : SoloPlayer
+    + registerEsportTeam(...) : EsportTeam
+    + getAllMatches() : MatchSeries[]
+    + getMatchById(matchId) : MatchSeries
+    + scheduleMatch(...) : MatchSeries
+    + updateMatchPhase(matchId, phase) : MatchSeries
+    + recordRoundResult(...) : GameRound
+    + getStandings(ruleName) : array
+  }
+}
+
+package "Repositories" {
+  interface MatchRepository {
+    + findAllParticipants() : Participant[]
+    + findParticipantById(id) : Participant
+    + saveParticipant(participant) : Participant
+    + findAllMatches() : MatchSeries[]
+    + findMatchById(id) : MatchSeries
+    + saveMatch(match) : MatchSeries
+  }
+  class DatabaseMatchRepository
+  class InMemoryMatchRepository
+}
+
+package "Strategy" {
+  interface StandingsPointRule {
+    + getRuleName() : string
+    + computePoints(wins, losses, roundDiff) : int
+  }
+  class GroupStagePointRule
+  class PlayoffBonusPointRule
+}
+
+package "Domain" {
+  abstract class Participant {
+    - id : string
+    - displayName : string
+    - region : string
+    + {abstract} getCategory() : string
+    + {abstract} validateRosterRule() : void
+  }
+  class SoloPlayer {
+    - inGameId : string
+    - rankTier : string
+  }
+  class EsportTeam {
+    - rosterSize : int
+    - captainName : string
+    - MIN_ROSTER_SIZE : int = 5
+  }
+  class MatchSeries {
+    - matchId : string
+    - tournamentStage : string
+    - bestOf : int
+    - phase : MatchPhase
+    + recordRound(scoreA, scoreB, duration) : GameRound
+    + getParticipantAWins() : int
+    + getParticipantBWins() : int
+    + getSeriesWinnerId() : string
+    + setPhase(phase) : void
+  }
+  class GameRound {
+    - roundNumber : int
+    - participantAScore : int
+    - participantBScore : int
+    - durationMinutes : int
+    - roundWinnerId : string
+  }
+}
+
+package "Enums" {
+  enum MatchPhase {
+    SCHEDULED
+    LIVE
+    DISPUTED
+    FINISHED
+    + allowsScoreInput() : bool
+    + requiresAdminReview() : bool
+  }
+}
+
+package "Exceptions" {
+  class MatchNotFoundException {
+    - matchId : string
+  }
+  class RosterIneligibleException {
+    - participantId : string
+    - violationDetail : string
+  }
+  class MatchPhaseViolationException {
+    - matchId : string
+    - currentPhase : MatchPhase
+    - attemptedAction : string
+  }
+  class GlobalExceptionHandler {
+    + {static} register(exceptions) : void
+  }
+  class RuntimeException <<PHP>>
+}
+
+TournamentController --> MatchService : uses
+MatchService --> MatchRepository : uses
+MatchService --> "*" StandingsPointRule : uses
+
+DatabaseMatchRepository ..|> MatchRepository
+InMemoryMatchRepository ..|> MatchRepository
+GroupStagePointRule ..|> StandingsPointRule
+PlayoffBonusPointRule ..|> StandingsPointRule
+
+SoloPlayer --|> Participant
+EsportTeam --|> Participant
+
+MatchSeries o-- "2" Participant : participantA / participantB
+MatchSeries *-- "0..*" GameRound : rounds
+MatchSeries --> MatchPhase
+
+MatchNotFoundException --|> RuntimeException
+RosterIneligibleException --|> RuntimeException
+MatchPhaseViolationException --|> RuntimeException
+GlobalExceptionHandler ..> MatchNotFoundException
+GlobalExceptionHandler ..> RosterIneligibleException
+GlobalExceptionHandler ..> MatchPhaseViolationException
+
+@enduml

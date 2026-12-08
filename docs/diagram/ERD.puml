@@ -1,0 +1,56 @@
+@startuml ERD
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam nodesep 60
+skinparam ranksep 70
+
+title ERD - Esport Bracket API
+
+entity "participants" as participants {
+  * id : bigint <<PK>>
+  --
+  * participant_id : varchar <<UNIQUE>>
+  * type : varchar  (SOLO_1V1 | TEAM_5V5)
+  display_name : varchar
+  region : varchar
+  in_game_id : varchar  (solo)
+  rank_tier : varchar  (solo)
+  roster_size : int  (tim)
+  captain_name : varchar  (tim)
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "match_series" as match_series {
+  * id : bigint <<PK>>
+  --
+  * match_id : varchar <<UNIQUE>>
+  * tournament_stage : varchar
+  * best_of : smallint
+  * participant_a_id : varchar <<FK>>
+  * participant_b_id : varchar <<FK>>
+  * phase : varchar  (SCHEDULED | LIVE | DISPUTED | FINISHED)
+  created_at : timestamp
+  updated_at : timestamp
+}
+
+entity "game_rounds" as game_rounds {
+  * id : bigint <<PK>>
+  --
+  * match_id : varchar <<FK>>
+  * round_number : smallint
+  * participant_a_score : int
+  * participant_b_score : int
+  * duration_minutes : int
+  round_winner_id : varchar  (NULL = seri)
+  created_at : timestamp
+  updated_at : timestamp
+  ..
+  UNIQUE (match_id, round_number)
+}
+
+participants ||--o{ match_series : "participant_a_id"
+participants ||--o{ match_series : "participant_b_id"
+match_series ||--o{ game_rounds : "match_id"
+@enduml
