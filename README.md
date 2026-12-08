@@ -56,8 +56,8 @@ Sebelum memulai, pastikan perangkat sudah memiliki:
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/SakaLH/TUBES_Prak-PBO-A_Kelompok-66-67.git
-cd TUBES_Prak-PBO-A_Kelompok-66-67
+git clone https://github.com/SakaLH/tugasbesar_pbo_a_kelompok13_esport-bracket.git
+cd tugasbesar_pbo_a_kelompok13_esport-bracket
 ```
 
 ### 2. Install Dependensi
