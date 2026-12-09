@@ -20,11 +20,20 @@ class TournamentApiTest extends TestCase
     {
         $this->getJson('/api/tournament/participants')
             ->assertOk()
-            ->assertJsonCount(3)
+            ->assertJsonCount(30)
             ->assertJsonPath('0.id', 'TM-01')
             ->assertJsonPath('0.category', 'TEAM_5V5')
             ->assertJsonPath('2.id', 'PL-01')
             ->assertJsonPath('2.category', 'SOLO_1V1');
+    }
+
+    public function test_seeded_data_has_30_rows_per_table(): void
+    {
+        $this->assertSame(30, \Illuminate\Support\Facades\DB::table('participants')->count());
+        $this->assertSame(30, \Illuminate\Support\Facades\DB::table('match_series')->count());
+        $this->assertSame(30, \Illuminate\Support\Facades\DB::table('game_rounds')->count());
+
+        $this->getJson('/api/tournament/matches')->assertOk()->assertJsonCount(30);
     }
 
     public function test_post_solo_player_creates_participant(): void
@@ -39,7 +48,7 @@ class TournamentApiTest extends TestCase
             ->assertJsonPath('displayName', 'Fajar')
             ->assertJsonPath('category', 'SOLO_1V1');
 
-        $this->getJson('/api/tournament/participants')->assertJsonCount(4);
+        $this->getJson('/api/tournament/participants')->assertJsonCount(31);
     }
 
     public function test_post_team_with_small_roster_is_rejected(): void
